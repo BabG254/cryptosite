@@ -8,6 +8,8 @@ const path = require('path');
 var port = process.env.PORT || 7645;
 
 var transactionRoute = require('./routes/transactions');
+var authRoute = require('./routes/auth');
+var db = require('./models');
 
 
 app.use(bodyParser.json());
@@ -17,6 +19,9 @@ app.use(bodyParser.urlencoded({
 app.use(express.static(path.join(__dirname,"../build/")));
 
 app.use(cors());
+
+// Initialize SQLite models
+db.sequelize.sync();
 
 // Mock endpoint for campaign slug validation
 app.get('/campaigns/slugCheck', (req, res) => {
@@ -31,6 +36,7 @@ app.get('/campaigns/slugCheck', (req, res) => {
 });
 
 app.use('/transactions',transactionRoute);
+app.use('/', authRoute);
 
 
 
