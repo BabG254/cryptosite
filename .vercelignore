@@ -1,0 +1,5 @@
+server/
+automation-script.js
+**/*.test.js
+**/*.spec.js
+**/__tests__/
